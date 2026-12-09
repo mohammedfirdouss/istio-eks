@@ -31,3 +31,15 @@ sudo mv eksctl /usr/local/bin/
 Settings live in [`scripts/env.sh`](scripts/env.sh). Override any of them with environment variables, for example `REGION=us-east-1 ./scripts/01-create-cluster.sh`.
 
 > **Cost:** the EKS control plane, 3 × t3.medium nodes and the load balancers cost money while they run. Run [cleanup](#cleanup) when you are done.
+
+## Step 1: Create an EKS cluster
+
+```bash
+./scripts/01-create-cluster.sh
+```
+
+This runs `eksctl create cluster` (3 × t3.medium nodes in `ap-south-1`), which also updates your kubeconfig. It takes about 15–20 minutes. Check that the nodes are up:
+
+```bash
+kubectl get nodes
+```
