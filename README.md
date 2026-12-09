@@ -67,3 +67,17 @@ kubectl get pods -n istio-system
 ```
 
 You should see `istiod`, `istio-ingressgateway` and `istio-egressgateway` running.
+
+## Step 4: Deploy the Bookinfo sample app
+
+```bash
+./scripts/04-deploy-bookinfo.sh
+```
+
+This applies Istio's Bookinfo app and its Gateway/VirtualService from `istio-1.32.1/samples/bookinfo/`, then prints the URL. To find it yourself:
+
+```bash
+kubectl get svc istio-ingressgateway -n istio-system
+```
+
+Open `http://<EXTERNAL-IP>/productpage` in your browser. On EKS, `EXTERNAL-IP` is an AWS load balancer DNS name; it can take a few minutes to resolve. Refresh the page a few times to see the reviews switch between v1 (no stars), v2 (black stars) and v3 (red stars).
