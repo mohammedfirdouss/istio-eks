@@ -127,3 +127,28 @@ kubectl run curl -n no-mesh --image=curlimages/curl --restart=Never --rm -it -- 
 # fails with "Connection reset by peer"
 kubectl delete ns no-mesh
 ```
+
+## Cleanup
+
+```bash
+./scripts/cleanup.sh
+```
+
+This deletes the Kiali and ingress gateway load balancers, then runs `eksctl delete cluster`. Check the EC2 → Load Balancers page in the AWS console afterwards to make sure nothing is left.
+
+## Production tips
+
+- Set CPU and memory requests/limits for sidecars.
+- Use managed node groups. Consider Fargate only for selected stateless workloads (no DaemonSets there).
+- Upgrade Istio with [revisions](https://istio.io/latest/docs/setup/upgrade/canary/) (canary upgrades), not in place.
+- Use the `default` or `minimal` profile, not `demo`, which is tuned for learning.
+- Apply security policies (`PeerAuthentication`, `AuthorizationPolicy`) per namespace.
+- Monitor the control plane (`istiod`) health and the proxy config sync status (`istioctl proxy-status`).
+- Run failure drills regularly.
+
+## Next steps
+
+- Install with Helm or Terraform instead of `istioctl`
+- Add the mesh to a CI/CD pipeline
+- Fine-grained `AuthorizationPolicy` rules
+- Traffic shifting, canary releases, retries and fault injection
