@@ -109,3 +109,21 @@ for i in $(seq 1 100); do curl -s -o /dev/null "http://<bookinfo-host>/productpa
 ```
 
 If you'd rather not expose Kiali publicly, skip the load balancer and run `istioctl dashboard kiali` (also `grafana`, `jaeger`, `prometheus`) to open it through a local port-forward.
+
+## Step 6: Secure traffic with mTLS
+
+```bash
+./scripts/06-enable-mtls.sh
+```
+
+This applies [`manifests/peer-authentication.yaml`](manifests/peer-authentication.yaml), a `PeerAuthentication` with `mode: STRICT`. Workloads in `default` now only accept mutually authenticated, encrypted traffic from other sidecars. The Bookinfo page still works because the ingress gateway also speaks mTLS. In Kiali, the graph shows a lock on each edge (turn on **Display → Security**).
+
+To prove plain-text traffic is refused, call a service from a pod with no sidecar:
+
+```bash
+kubectl create ns no-mesh
+kubectl run curl -n no-mesh --image=curlimages/curl --restart=Never --rm -it -- \
+  curl -sS http://productpage.default:9080/productpage
+# fails with "Connection reset by peer"
+kubectl delete ns no-mesh
+```
