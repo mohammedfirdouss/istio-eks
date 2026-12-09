@@ -32,6 +32,19 @@ Settings live in [`scripts/env.sh`](scripts/env.sh). Override any of them with e
 
 > **Cost:** the EKS control plane, 3 × t3.medium nodes and the load balancers cost money while they run. Run [cleanup](#cleanup) when you are done.
 
+## Test locally first (free)
+
+Steps 2–6 are plain Kubernetes and Istio, so you can try them on a local [kind](https://kind.sigs.k8s.io/) cluster before paying for EKS:
+
+```bash
+brew install kind   # and have Docker running
+./scripts/local-test.sh
+```
+
+It creates a kind cluster on Kubernetes 1.35, runs steps 2–6, then checks that Bookinfo loads through the gateway, Kiali answers, and a plain-text call from outside the mesh is refused. It deletes the cluster at the end (`KEEP=1` keeps it).
+
+What it can't test: step 1 (eksctl and the AWS side) and the AWS load balancers. kind uses port-forwards instead. LocalStack can emulate EKS, but only on its Ultimate, Enterprise or Student plans (not the free Hobby plan), and it runs a local k3d cluster underneath, so kind covers the same ground for free.
+
 ## Step 1: Create an EKS cluster
 
 ```bash
