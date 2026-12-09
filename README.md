@@ -81,3 +81,31 @@ kubectl get svc istio-ingressgateway -n istio-system
 ```
 
 Open `http://<EXTERNAL-IP>/productpage` in your browser. On EKS, `EXTERNAL-IP` is an AWS load balancer DNS name; it can take a few minutes to resolve. Refresh the page a few times to see the reviews switch between v1 (no stars), v2 (black stars) and v3 (red stars).
+
+## Step 5: Turn on observability
+
+| Tool | What it does |
+| --- | --- |
+| Kiali | Shows service-to-service traffic, mTLS status, and helps debug mesh config |
+| Prometheus | Collects request count, latency and error metrics from the Envoy sidecars |
+| Grafana | Prebuilt dashboards on top of the Prometheus metrics |
+| Jaeger | Distributed tracing across services |
+
+```bash
+./scripts/05-observability.sh
+```
+
+This applies everything in `istio-1.32.1/samples/addons` and changes the Kiali service from `ClusterIP` to `LoadBalancer`. Get its address and browse to it:
+
+```bash
+kubectl get svc kiali -n istio-system
+# http://<EXTERNAL-IP>:20001
+```
+
+Send some traffic so the graph has something to show:
+
+```bash
+for i in $(seq 1 100); do curl -s -o /dev/null "http://<bookinfo-host>/productpage"; done
+```
+
+If you'd rather not expose Kiali publicly, skip the load balancer and run `istioctl dashboard kiali` (also `grafana`, `jaeger`, `prometheus`) to open it through a local port-forward.
