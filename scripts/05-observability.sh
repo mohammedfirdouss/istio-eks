@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 source scripts/env.sh
 
 kubectl apply -f "$ISTIO_DIR/samples/addons"
-kubectl rollout status deployment/kiali -n istio-system --timeout=300s
+kubectl rollout status deployment/kiali -n istio-system --timeout=600s
 
 # Same as `kubectl edit svc/kiali -n istio-system` and changing ClusterIP to LoadBalancer.
 kubectl patch svc kiali -n istio-system -p '{"spec":{"type":"LoadBalancer"}}'
