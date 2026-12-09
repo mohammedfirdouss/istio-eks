@@ -1,0 +1,33 @@
+# Istio Service Mesh on Amazon EKS
+
+Create an EKS cluster, install Istio, deploy the Bookinfo sample app, turn on observability (Kiali, Prometheus, Grafana, Jaeger) and enforce mTLS.
+
+Pinned versions: **Istio 1.32.1** on **EKS / Kubernetes 1.35** (Istio 1.32 supports Kubernetes 1.33–1.37).
+
+## Prerequisites
+
+- AWS account, with credentials set up (`aws configure` or `aws login`)
+- [awscli](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+- [kubectl](https://kubernetes.io/docs/tasks/tools/)
+- [eksctl](https://eksctl.io/installation/)
+- [istioctl](https://istio.io/latest/docs/setup/getting-started/#download) (step 2 downloads it for you)
+- (Optional) [helm](https://helm.sh/docs/intro/install/)
+
+On macOS:
+
+```bash
+brew install awscli kubectl eksctl istioctl helm
+aws sts get-caller-identity   # check your credentials work
+```
+
+In AWS CloudShell, eksctl is not installed by default:
+
+```bash
+curl -sLO "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_Linux_amd64.tar.gz"
+tar -xzf eksctl_Linux_amd64.tar.gz
+sudo mv eksctl /usr/local/bin/
+```
+
+Settings live in [`scripts/env.sh`](scripts/env.sh). Override any of them with environment variables, for example `REGION=us-east-1 ./scripts/01-create-cluster.sh`.
+
+> **Cost:** the EKS control plane, 3 × t3.medium nodes and the load balancers cost money while they run. Run [cleanup](#cleanup) when you are done.
