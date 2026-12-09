@@ -43,3 +43,13 @@ This runs `eksctl create cluster` (3 × t3.medium nodes in `ap-south-1`), which 
 ```bash
 kubectl get nodes
 ```
+
+## Step 2: Download Istio
+
+```bash
+./scripts/02-download-istio.sh
+export PATH=$PWD/istio-1.32.1/bin:$PATH
+istioctl version
+```
+
+This downloads Istio 1.32.1 into `istio-1.32.1/` (git-ignored). The folder holds `istioctl` plus the `samples/` used in the next steps.
