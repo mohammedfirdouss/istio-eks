@@ -53,3 +53,17 @@ istioctl version
 ```
 
 This downloads Istio 1.32.1 into `istio-1.32.1/` (git-ignored). The folder holds `istioctl` plus the `samples/` used in the next steps.
+
+## Step 3: Install the Istio control plane
+
+```bash
+./scripts/03-install-istio.sh
+```
+
+This installs Istio with the `demo` profile (good for learning) and labels the `default` namespace with `istio-injection=enabled`, so new pods there get an Envoy sidecar. Check the components:
+
+```bash
+kubectl get pods -n istio-system
+```
+
+You should see `istiod`, `istio-ingressgateway` and `istio-egressgateway` running.
